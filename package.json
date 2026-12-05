@@ -1,0 +1,1 @@
+{"name":"zeladoria-ai","version":"1.0.0","type":"module","scripts":{"dev":"node --watch server.js","start":"node server.js"},"engines":{"node":">=20"},"dependencies":{"@google/genai":"latest","dotenv":"^16.4.7","express":"^4.21.2","firebase-admin":"^13.0.0","multer":"^2.0.2"}}

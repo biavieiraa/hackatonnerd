@@ -1,0 +1,4 @@
+node_modules/
+.env.example
+serviceAccountKey.json
+ocorrencias.json
