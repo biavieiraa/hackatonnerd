@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alô Cidade | Acompanhamento de chamados</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#16332c;font:15px system-ui,sans-serif}
+header{background:#103e33;color:#fff;padding:20px max(5vw,20px);display:flex;justify-content:space-between;align-items:center}
+header a{color:#b9ee81;text-decoration:none;font-size:13px}
+.brand{font-weight:800;font-size:22px}.brand span{color:#b9ee81}
+main{max-width:720px;margin:28px auto;padding:0 18px}
+.card{background:#fff;border:1px solid #dce5de;border-radius:15px;padding:22px}
+h1{font-size:22px;margin:0 0 6px}
+p{line-height:1.55}.muted{color:#687c73;font-size:13px}
+form{display:grid;gap:10px;margin-top:14px}
+label{font-weight:650;font-size:13px}
+input,textarea,button{font:inherit}
+input,textarea{border:1px solid #cedbd2;border-radius:8px;padding:11px;width:100%}
+textarea{min-height:90px;resize:vertical}
+button{background:#175e43;color:#fff;border:0;border-radius:9px;padding:13px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.exemplos{display:flex;gap:8px;flex-wrap:wrap}
+.exemplos button{background:#edf4ef;color:#175e43;border:1px solid #c9dbcf;padding:7px 11px;font-size:12px;font-weight:600}
+#resultado{margin-top:18px;display:none}
+#mensagem{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:#eef6f0}
+#mensagem.erro{background:#fdeceb;color:#8a1f1f}
+details{background:#f3f7f4;border-radius:8px;padding:10px;margin:8px 0;font-size:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>✳</span> Alô Cidade <small style="font-weight:400;font-size:12px">/ acompanhamento</small></div><a href="/">← Voltar ao mapa</a></header>
+<main>
+<section class="card">
+  <h1>Atualizar um chamado</h1>
+  <p class="muted">Área do operador. Escreva em linguagem natural e informe o protocolo (as 8 letras e números depois do # na lista). O agente consulta o chamado e muda o status com base no que você disser.</p>
+  <form id="form">
+    <label for="pin">PIN do operador</label>
+    <input id="pin" type="password" autocomplete="off" required>
+    <label for="mensagem-in">Mensagem</label>
+    <textarea id="mensagem-in" maxlength="500" placeholder="Ex.: A equipe da prefeitura foi acionada para o chamado #ab12cd34" required></textarea>
+    <div class="exemplos">
+      <button type="button" data-ex="Qual a situação do chamado #">Consultar situação</button>
+      <button type="button" data-ex="A equipe foi acionada e fará vistoria no chamado #">Em análise</button>
+      <button type="button" data-ex="O problema do chamado # foi resolvido pela equipe.">Resolvido</button>
+    </div>
+    <button id="enviar">✳ Enviar ao agente</button>
+  </form>
+  <div id="resultado">
+    <h2 style="font-size:16px">Resposta do agente</h2>
+    <div id="mensagem"></div>
+    <div id="trace"></div>
+  </div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => {
+  $('mensagem-in').value = b.dataset.ex;
+  $('mensagem-in').focus();
+});
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  $('enviar').disabled = true;
+  $('enviar').textContent = 'Agente trabalhando…';
+  $('resultado').style.display = 'block';
+  $('mensagem').className = '';
+  $('mensagem').textContent = 'Consultando o chamado…';
+  $('trace').replaceChildren();
+  try {
+    const res = await fetch('/api/acompanhar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin: $('pin').value, mensagem: $('mensagem-in').value })
+    });
+    const r = await res.json();
+    $('mensagem').className = r.erro ? 'erro' : '';
+    $('mensagem').textContent = r.erro || r.mensagem || 'Concluído.';
+    for (const t of r.trace || []) {
+      const d = document.createElement('details');
+      const s = document.createElement('summary');
+      s.textContent = 'Function Calling: ' + t.tool;
+      const pre = document.createElement('pre');
+      pre.textContent = JSON.stringify(t.resultado, null, 2);
+      d.append(s, pre);
+      $('trace').append(d);
+    }
+  } catch (err) {
+    $('mensagem').className = 'erro';
+    $('mensagem').textContent = 'Erro de conexão: ' + err.message;
+  } finally {
+    $('enviar').disabled = false;
+    $('enviar').textContent = '✳ Enviar ao agente';
+  }
+};
+</script>
+</body>
+</html>

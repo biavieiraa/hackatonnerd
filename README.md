@@ -1,4 +1,4 @@
-# Cívica — Zeladoria inteligente
+# Alô Cidade — Zeladoria inteligente
 
 MVP para hackathon. Node 20+, Gemini multimodal, ferramentas reais, Firestore opcional e Leaflet com atualização SSE.
 

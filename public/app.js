@@ -99,7 +99,7 @@ $('csv').onclick=()=>{
   const cols=['id','categoria','gravidade','bairro','secretaria','lat','lng','status','criadoEm'];
   const cell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   const csv=[cols.join(','),...rowsAll.map(r=>cols.map(k=>cell(r[k])).join(','))].join('\n');
-  const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ocorrencias-civica.csv';a.click();URL.revokeObjectURL(a.href);
+  const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ocorrencias-alo-cidade.csv';a.click();URL.revokeObjectURL(a.href);
 };
 
 const es=new EventSource('/api/eventos');
