@@ -58,3 +58,5 @@ app.post('/api/analisar',upload.single('foto'),async(req,res)=>{
 });
 app.use((err,req,res,next)=>res.status(400).json({erro:err.message}));
 app.listen(process.env.PORT||3000,()=>console.log(`Cívica: http://localhost:${process.env.PORT||3000} | ${db?'Firebase':'JSON local'}`));
+app.post('/api/ocorrencias/:id/resolver',async(req,res)=>{try{await serial(async()=>{if(col){await col.doc(req.params.id).update({status:'resolvido'});return}const rows=await listar();const i=rows.findIndex(o=>o.id===req.params.id);if(i<0)throw Error('Não encontrado');rows[i].status='resolvido';await writeFile(arquivo,JSON.stringify(rows,null,2));publicar(rows)});res.json({ok:true})}catch(e){res.status(404).json({erro:e.message})}});
+app.use('/vendor/leaflet',express.static('node_modules/leaflet/dist'));
