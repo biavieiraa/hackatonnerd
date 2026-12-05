@@ -1,1 +1,42 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cívica | Zeladoria inteligente</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><span>✳</span> Cívica <small> / inteligência urbana</small></div><div class="live">● Mapa ao vivo</div></header><main><section class="hero"><p class="eyebrow">RECIFE · CIDADE CONECTADA</p><h1>Uma foto muda<br> a sua cidade.</h1><p>Relate problemas urbanos. A inteligência artificial organiza, prioriza e registra sua ocorrência.</p></section><div class="stats"><article><small>Ocorrências abertas</small><strong id="total">0</strong></article><article><small>Emergências</small><strong id="urgentes">0</strong></article><article><small>Prioridade alta</small><strong id="altas">0</strong></article><article><small>Armazenamento</small><strong class="storage" id="storage">Conectando…</strong></article></div><div class="layout"><section class="panel"><h2>Nova ocorrência</h2><p class="muted">Sem formulários complicados. Conte o que aconteceu.</p><form id="form"><label class="upload" for="foto"><span>＋</span><b>Adicionar foto do problema</b><small>JPG, PNG ou WebP · até 6 MB</small><img id="preview" hidden alt="Foto selecionada"></label><input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required><label for="relato">O que aconteceu?</label><textarea id="relato" name="relato" placeholder="Ex.: Poste caído na Rua da Aurora, com fios expostos." required maxlength="1500"></textarea><label for="bairro">Bairro</label><input id="bairro" name="bairro" placeholder="Ex.: Boa Vista" required maxlength="100"><label>Localização do problema</label><button type="button" class="secondary" id="gps">Usar minha localização</button><p class="muted" id="coords">Ou clique no mapa para confirmar o local.</p><button id="submit">✳ Analisar e registrar</button><p class="fine">Protótipo independente. Não envia chamados à prefeitura. Não inclua rostos, placas ou dados pessoais. Em perigo imediato, afaste-se e procure ajuda oficial.</p></form><section id="result" hidden><h3>Resultado do agente</h3><p id="message"></p><div id="trace"></div></section></section><section class="panel map-panel"><div class="map-head"><div><h2>Mapa de ocorrências</h2><p class="muted">Clique no mapa para indicar o local.</p></div><span class="live" id="connection">● Conectando</span></div><div id="map"></div><div class="legend"><span><i class="red"></i> Emergência</span><span><i class="orange"></i> Alta</span><span><i class="blue"></i> Normal</span><span><i class="green"></i> Local selecionado</span></div><h3>Chamados recentes</h3><div id="list" class="list">Nenhuma ocorrência registrada.</div></section></div></main><footer>CÍVICA · Gemini + Function Calling + Leaflet · Protótipo de hackathon</footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script type="module" src="app.js"></script></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cívica | Zeladoria inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='/vendor/leaflet/leaflet.css'"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span class="logo">✳</span>Cívica<small>inteligência urbana</small></div><div class="live">Mapa ao vivo</div></header>
+<section class="hero"><div class="wrap">
+<div><h1>Uma foto muda a sua cidade.</h1><p>Fotografe o problema. A IA identifica, prioriza e registra a ocorrência no mapa.</p></div>
+<div class="stats">
+<article><strong id="total">0</strong><small>abertas</small></article>
+<article class="s-red"><strong id="urgentes">0</strong><small>emergências</small></article>
+<article class="s-orange"><strong id="altas">0</strong><small>prioridade alta</small></article>
+<article class="s-store"><strong class="storage" id="storage">Conectando…</strong><small>armazenamento</small></article>
+</div></div></section>
+<main class="layout">
+<section class="panel form-panel"><h2>Nova ocorrência</h2><p class="muted">Foto, relato e local. Leva menos de um minuto.</p>
+<form id="form">
+<label class="upload" for="foto"><span class="plus">＋</span><b>Adicionar foto do problema</b><small>JPG, PNG ou WebP. A foto é reduzida automaticamente.</small><img id="preview" hidden alt="Foto selecionada"></label>
+<input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required>
+<div class="lbl-row"><label for="relato">O que aconteceu?</label><button type="button" class="mic" id="mic">🎤 Ditar</button></div>
+<textarea id="relato" name="relato" placeholder="Ex.: Poste caído na Rua da Aurora, com fios expostos." required maxlength="1500"></textarea>
+<label for="bairro">Bairro</label>
+<input id="bairro" name="bairro" placeholder="Ex.: Boa Vista" required maxlength="100">
+<label>Local do problema</label>
+<div class="row"><button type="button" class="secondary" id="gps">Usar minha localização</button><button type="button" class="ghost" id="demo">Preencher exemplo</button></div>
+<p class="muted coords" id="coords">Ou clique no mapa para marcar o local.</p>
+<button id="submit">✳ Analisar e registrar</button>
+<p class="fine">Protótipo independente. Não envia chamados à prefeitura. Não inclua rostos, placas ou dados pessoais. Em perigo imediato, afaste-se e procure ajuda oficial.</p>
+</form>
+<section id="result" class="result" hidden><h3>Resultado do agente</h3><p id="message"></p><div id="trace"></div></section>
+</section>
+<section class="panel map-panel">
+<div class="map-head"><div><h2>Mapa de ocorrências</h2><p class="muted">Clique no mapa para indicar o local.</p></div><span class="live" id="connection">● Conectando</span></div>
+<div class="toolbar"><div class="chips" id="filtros"><button type="button" class="fchip on" data-f="todas">Todas</button><button type="button" class="fchip" data-f="emergencia">Emergência</button><button type="button" class="fchip" data-f="alta">Alta</button><button type="button" class="fchip" data-f="normal">Normal</button></div>
+<div class="tools"><button type="button" class="fchip" id="fit">Ver todas</button><button type="button" class="fchip" id="csv">Baixar CSV</button></div></div>
+<div class="map-wrap"><div id="map"></div>
+<div class="legend"><span><i class="red"></i>Emergência</span><span><i class="orange"></i>Alta</span><span><i class="blue"></i>Normal</span><span><i class="green"></i>Local selecionado</span></div></div>
+<h3>Por categoria</h3><div id="cats" class="cats"></div>
+<h3>Chamados recentes</h3><div id="list" class="list">Nenhuma ocorrência registrada.</div>
+</section></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer>Cívica · Gemini + Function Calling + Leaflet · Protótipo de hackathon</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>window.L||document.write('<script src="/vendor/leaflet/leaflet.js"><\/script>')</script><script type="module" src="app.js"></script></body></html>
