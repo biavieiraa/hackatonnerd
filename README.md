@@ -26,3 +26,6 @@ Abra `.env`, cole sua chave de https://aistudio.google.com/apikey em GEMINI_API_
 
 ## Limitações
 Protótipo local sem autenticação, não integrado à prefeitura. Não exponha na internet sem autenticação, limitação de requisições e revisão de privacidade. A foto é enviada ao Gemini, mas não é salva no banco. O agente faz triagem preliminar, não autenticação de imagens ou avaliação profissional. Secretarias são áreas sugeridas, não encaminhamentos oficiais. Coordenadas são escolhidas pelo cidadão; não há geocodificação automática. O controle de concorrência de duplicidades é por processo de servidor. Mapa necessita internet. Nenhum serviço de emergência é acionado automaticamente.
+
+## Link do projeto
+https://alocidade.onrender.com/
