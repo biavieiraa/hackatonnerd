@@ -123,7 +123,12 @@ $('form').onsubmit=async e=>{
     const found=(r.trace||[]).flatMap(t=>t.resultado?.duplicadas||[]);
     const dup=!r.registro&&found.length>0;
     $('result').className='result '+(r.erro?'err':(dup||!r.registro)?'warn':'');
-    $('message').textContent=r.erro||r.mensagem||'Análise finalizada.';
+    const mensagem = r.erro || r.mensagem || 'Análise finalizada.';
+
+$('message').textContent = mensagem
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(/^\s*\*\s+/gm, '• ');
     $('trace').replaceChildren();
     if(dup){
       const d=found[0];
